@@ -20,7 +20,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install pillow reportlab pymongo resend requests
+          pip install pillow reportlab pymongo resend requests "qrcode[pil]"
           pip install boto3 botocore
           python -c "import boto3; print('boto3 OK:', boto3.__version__)"
 

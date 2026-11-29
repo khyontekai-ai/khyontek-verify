@@ -297,6 +297,24 @@ def generate(data):
     d.text((W-PAD-get_tw(d,f"Certificate ID: {cert_id}",fM),STRIP_TOP+40),f"Certificate ID: {cert_id}",font=fM,fill=DGREY)
     d.text((W-PAD-get_tw(d,f"Date: {fmt_date(end_date)}",fM),STRIP_TOP+90),f"Date: {fmt_date(end_date)}",font=fM,fill=GREY)
 
+    # ── QR CODE (top-right, left of ID/date) — opens full verification via secret key ──
+    qr_url = meta.get('qr_url','').strip()
+    if qr_url:
+        try:
+            import qrcode
+            qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=10, border=1)
+            qr.add_data(qr_url); qr.make(fit=True)
+            QR_SIZE = 240
+            qimg = qr.make_image(fill_color=NAVY, back_color="white").convert("RGB").resize((QR_SIZE,QR_SIZE), Image.NEAREST)
+            id_block_w = max(get_tw(d,f"Certificate ID: {cert_id}",fM), get_tw(d,f"Date: {fmt_date(end_date)}",fM))
+            qx = W - PAD - id_block_w - 50 - QR_SIZE; qy = STRIP_TOP + 30
+            img.paste(qimg, (qx, qy))
+            fQ = font("WorkSans-Regular.ttf", 22)
+            lbl = "Scan to verify"
+            d.text((qx + (QR_SIZE - get_tw(d, lbl, fQ))//2, qy + QR_SIZE + 4), lbl, font=fQ, fill=GREY)
+        except Exception as e:
+            print(f"WARNING: QR code skipped: {e}")
+
     d.rectangle([0,RULE_Y,W,RULE_Y+10],fill=GOLD); d.rectangle([0,RULE_Y+10,W,RULE_Y+20],fill=NAVY)
 
     # ── CERTIFICATE TITLE ──
