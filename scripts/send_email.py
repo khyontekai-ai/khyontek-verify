@@ -77,7 +77,7 @@ def main():
     </div>
     <p style="font-size:14px;color:#2E3355;line-height:1.7;">Your certificate is attached to this email as a PDF. Please save it for your records.</p>
     <p style="font-size:14px;color:#2E3355;margin-top:14px;">To verify your certificate, visit:</p>
-    <a href="https://verify.khyontekai.com" style="display:inline-block;padding:14px 32px;background:#1A2870;color:#fff;text-decoration:none;border-radius:2px;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;margin:8px 0 24px;">Verify Certificate</a>
+    <a href="https://programmes.khyontekai.com/verify" style="display:inline-block;padding:14px 32px;background:#1A2870;color:#fff;text-decoration:none;border-radius:2px;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;margin:8px 0 24px;">Verify Certificate</a>
     <p style="font-size:12px;color:#8A8FA8;">Enter Certificate ID <strong>{cert_id}</strong> and your registered email address to verify.</p>
     <p style="font-style:italic;color:#6B7280;font-size:13px;margin:20px 0;">With best wishes for a future defined by curiosity and contribution.</p>
     <div style="margin-top:32px;padding-top:20px;border-top:1px solid #ECEEF6;">
